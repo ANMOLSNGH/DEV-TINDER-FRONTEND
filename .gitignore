@@ -8,6 +8,7 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+Passport size (1).jpg
 dist
 dist-ssr
 *.local
