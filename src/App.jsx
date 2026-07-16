@@ -1,9 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Body from "./Body";
 import Login from "./Login";
+import Feed from "./Feed";
 import { Provider } from "react-redux";
 import appstore from "./utils/appstore";
-
+import Profile from './Profile';
 
 function App() {
   return (
@@ -14,7 +15,9 @@ function App() {
           <Route path="/login" element={<Login />} />
 
           <Route path="/" element={<Body />}>
-            <Route index element={<div style={{color:'white',padding:'40px'}}>🎉 You are logged in! Feed coming soon...</div>} />
+            <Route index element={<Feed />} />
+            <Route path="/feed" element={<Feed />} />
+            <Route path="/profile" element={<Profile />} />
           </Route>
         </Routes>
       </BrowserRouter>
