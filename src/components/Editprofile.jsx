@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import axios from "axios";
-import BASE_URL from "./utils/constant";
+import BASE_URL from "../utils/constant";
 import Usercard from "./Usercard";
 import { useDispatch } from "react-redux";
-import { addUser } from "./utils/userslice";
+import { addUser } from "../utils/userslice";
+
 const Editprofile = ({ user }) => {
 
-    // Pre-fill form with current user data from Redux
     const [firstname, setFirstname] = useState(user?.firstname || "");
     const [lastname, setLastname] = useState(user?.lastname || "");
     const [age, setAge] = useState(user?.age || "");
@@ -15,25 +15,25 @@ const Editprofile = ({ user }) => {
     const [about, setAbout] = useState(user?.about || "");
     const [toast, setToast] = useState("");
     const dispatch = useDispatch();
+
     const handleSave = async () => {
         try {
-            const res = await axios.patch(
+            await axios.patch(
                 BASE_URL + "/profile/edit",
                 { firstname, lastname, age, gender, photourl, about },
                 { withCredentials: true }
             );
             setToast("Profile updated successfully! ✅");
             setTimeout(() => setToast(""), 3000);
-          
-            
             dispatch(addUser({ ...user, firstname, lastname, age, gender, photourl, about }));
         } catch (err) {
             setToast("Failed to update profile ❌");
             setTimeout(() => setToast(""), 3000);
         }
     };
-    // Live preview card data — updates as user types
+
     const previewUser = { firstname, lastname, age, gender, photourl, about };
+
     return (
         <div
             style={{
@@ -46,7 +46,6 @@ const Editprofile = ({ user }) => {
                 flexWrap: "wrap",
             }}
         >
-            {/* ── Left: Edit Form ── */}
             <div
                 style={{
                     width: "100%",
@@ -58,7 +57,6 @@ const Editprofile = ({ user }) => {
                     backdropFilter: "blur(20px)",
                 }}
             >
-                {/* Title */}
                 <h2
                     style={{
                         fontSize: "1.5rem",
@@ -71,9 +69,7 @@ const Editprofile = ({ user }) => {
                 >
                     Edit Profile
                 </h2>
-                {/* Form Fields */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                    {/* First Name */}
                     <div>
                         <label className="field-label">First Name</label>
                         <input
@@ -84,7 +80,6 @@ const Editprofile = ({ user }) => {
                             placeholder="Enter first name"
                         />
                     </div>
-                    {/* Last Name */}
                     <div>
                         <label className="field-label">Last Name</label>
                         <input
@@ -95,7 +90,6 @@ const Editprofile = ({ user }) => {
                             placeholder="Enter last name"
                         />
                     </div>
-                    {/* Age */}
                     <div>
                         <label className="field-label">Age</label>
                         <input
@@ -108,7 +102,6 @@ const Editprofile = ({ user }) => {
                             max="60"
                         />
                     </div>
-                    {/* Gender */}
                     <div>
                         <label className="field-label">Gender</label>
                         <select
@@ -123,7 +116,6 @@ const Editprofile = ({ user }) => {
                             <option value="Other">Other</option>
                         </select>
                     </div>
-                    {/* Photo URL */}
                     <div>
                         <label className="field-label">Photo URL</label>
                         <input
@@ -134,7 +126,6 @@ const Editprofile = ({ user }) => {
                             placeholder="https://your-photo-url.com/photo.jpg"
                         />
                     </div>
-                    {/* About */}
                     <div>
                         <label className="field-label">About</label>
                         <textarea
@@ -146,11 +137,9 @@ const Editprofile = ({ user }) => {
                             style={{ resize: "none" }}
                         />
                     </div>
-                    {/* Save Button */}
                     <button className="btn-brand" onClick={handleSave} style={{ marginTop: "8px" }}>
                         Save Profile
                     </button>
-                    {/* Toast message */}
                     {toast && (
                         <p style={{ textAlign: "center", fontSize: "0.85rem", color: toast.includes("✅") ? "#4ade80" : "#f87171" }}>
                             {toast}
@@ -158,7 +147,6 @@ const Editprofile = ({ user }) => {
                     )}
                 </div>
             </div>
-            {/* ── Right: Live Preview Card ── */}
             <div>
                 <p
                     style={{
@@ -175,7 +163,6 @@ const Editprofile = ({ user }) => {
                 </p>
                 <Usercard user={previewUser} />
             </div>
-            {/* Inline label style */}
             <style>{`
         .field-label {
           display: block;
@@ -189,4 +176,5 @@ const Editprofile = ({ user }) => {
         </div>
     );
 };
+
 export default Editprofile;

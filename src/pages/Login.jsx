@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from 'axios';
 import { useDispatch, useSelector } from "react-redux";
-import { addUser } from "./utils/userslice";
-import BASE_URL from "./utils/constant";
+import { addUser } from "../utils/userslice";
+import BASE_URL from "../utils/constant";
 
 const Login = () => {
   const [isLogin, setIsLogin] = useState(true);
   const [showPass, setShowPass] = useState(false);
-  const [emailid, setEmail] = useState("messisingh@gmail.com");
-  const [password, setPassword] = useState("AnmolSingh97*");
+  const [emailid, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -42,9 +42,28 @@ const Login = () => {
     }
   };
 
+  const handlesignup = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const res = await axios.post(BASE_URL + '/signup', {
+        emailid,
+        name,
+        password
+      }, { withCredentials: true });
+      dispatch(addUser(res.data));
+      navigate("/profile");
+    } catch (err) {
+      const msg = err?.response?.data?.message || err?.response?.data || "Signup failed.";
+      setError(typeof msg === 'string' ? msg : "Signup failed.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <div className="login-page">
-      {/* Decorative orbs */}
       <div
         style={{
           position: "fixed",
@@ -71,7 +90,6 @@ const Login = () => {
       />
 
       <div className="login-card">
-        {/* Logo */}
         <div
           style={{
             display: "flex",
@@ -114,7 +132,6 @@ const Login = () => {
           </p>
         </div>
 
-        {/* Toggle Tabs */}
         <div
           style={{
             display: "flex",
@@ -154,8 +171,7 @@ const Login = () => {
           })}
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <form onSubmit={isLogin ? handleSubmit : handlesignup} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           {!isLogin && (
             <div className="animate-fadeInUp" style={{ animationDuration: "0.3s" }}>
               <label
@@ -272,7 +288,6 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Error Message */}
           {error && (
             <div style={{
               background: "rgba(233,69,96,0.12)",
@@ -287,7 +302,6 @@ const Login = () => {
             </div>
           )}
 
-          {/* Submit Button */}
           <button
             id="submit-auth"
             type="submit"
@@ -324,12 +338,10 @@ const Login = () => {
           </button>
         </form>
 
-        {/* Divider */}
         <div className="divider-brand">
           <span>or continue with</span>
         </div>
 
-        {/* OAuth Buttons */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
           {[
             { label: "GitHub", icon: "🐙", id: "oauth-github" },
@@ -353,7 +365,6 @@ const Login = () => {
           ))}
         </div>
 
-        {/* Footer note */}
         <p
           style={{
             marginTop: "24px",

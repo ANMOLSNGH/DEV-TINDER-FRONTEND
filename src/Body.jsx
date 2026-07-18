@@ -1,4 +1,4 @@
-import Navbar from './Navbar';
+import Navbar from './components/Navbar';
 import { Outlet, Navigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { useEffect, useState } from 'react';

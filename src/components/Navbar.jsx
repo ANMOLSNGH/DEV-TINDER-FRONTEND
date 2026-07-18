@@ -1,23 +1,26 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import BASE_URL from "./utils/constant";
+import BASE_URL from "../utils/constant";
 import axios from 'axios';
-import { removeuser } from "./utils/userslice";
+import { removeuser } from "../utils/userslice";
 
 const Navbar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
-
-  const [logout , setlogout] = useState("");
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const user = useSelector((store) => store.user);
 
   const logouthandler = async () => {
-    await axios.post(BASE_URL + "/logout", { withCredentials: true });
-    dispatch(removeuser());
-    navigate("/login");
-  }
+    try {
+      await axios.post(BASE_URL + "/logout", {}, { withCredentials: true });
+    } catch (err) {
+      console.error("Logout error:", err.message);
+    } finally {
+      dispatch(removeuser());
+      navigate("/login");
+    }
+  };
 
   return (
     <nav className="navbar-brand">
@@ -33,7 +36,6 @@ const Navbar = () => {
           gap: "16px",
         }}
       >
-        {/* ── Logo ── */}
         <Link
           to="/"
           id="nav-logo"
@@ -74,7 +76,6 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* ── Center Nav Links ── */}
         <div
           style={{
             display: "flex",
@@ -84,8 +85,8 @@ const Navbar = () => {
         >
           {[
             { label: "Explore", icon: "🔍", path: "/" },
-            { label: "Matches", icon: "💝", path: "/matches" },
-            { label: "Messages", icon: "💬", path: "/messages" },
+            { label: "Connections", icon: "💝", path: "/connections" },
+            { label: "Requests", icon: "📬", path: "/requests" },
           ].map((item) => (
             <Link
               key={item.label}
@@ -118,9 +119,7 @@ const Navbar = () => {
           ))}
         </div>
 
-        {/* ── Right Side ── */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          {/* Notification Bell */}
           <button
             id="nav-notifications"
             style={{
@@ -162,7 +161,6 @@ const Navbar = () => {
             />
           </button>
 
-          {/* Avatar Dropdown */}
           <div style={{ position: "relative" }}>
             <button
               id="nav-avatar"
@@ -193,7 +191,6 @@ const Navbar = () => {
               />
             </button>
 
-            {/* Dropdown */}
             {dropdownOpen && (
               <div
                 className="dropdown-menu animate-fadeIn"
@@ -204,7 +201,6 @@ const Navbar = () => {
                 }}
                 onMouseLeave={() => setDropdownOpen(false)}
               >
-                {/* User Info */}
                 <div
                   style={{
                     padding: "12px 14px 10px",
@@ -221,9 +217,7 @@ const Navbar = () => {
                   >
                     {user?.firstname ? `${user.firstname} ${user.lastname || ""}`.trim() : "Guest"}
                   </div>
-                  <div
-                    style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}
-                  >
+                  <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
                     {user?.emailid || ""}
                   </div>
                 </div>
@@ -244,11 +238,14 @@ const Navbar = () => {
                       borderRadius: "6px",
                     }}
                   >
-                    New
+                    Edit
                   </span>
                 </button>
-                <button id="dropdown-settings" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
-                  <span>⚙️</span> Settings
+                <button id="dropdown-connections" className="dropdown-item" onClick={() => { navigate('/connections'); setDropdownOpen(false); }}>
+                  <span>💝</span> Connections
+                </button>
+                <button id="dropdown-requests" className="dropdown-item" onClick={() => { navigate('/requests'); setDropdownOpen(false); }}>
+                  <span>📬</span> Requests
                 </button>
                 <button id="dropdown-premium" className="dropdown-item" onClick={() => setDropdownOpen(false)}>
                   <span>⭐</span> Go Premium

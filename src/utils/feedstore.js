@@ -9,7 +9,10 @@ const feedslice = createSlice({
         addfeed: (state, action) => {
             return action.payload;
         },
-        removefeed: (state, action) => { return null }
+        removefeed: (state, action) => { 
+            const newstate = state.filter((store) => store._id !== action.payload);
+            return newstate;
+        }
     }
 });
 export const { addfeed, removefeed } = feedslice.actions;
